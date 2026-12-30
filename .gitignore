@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment files (contain secrets) - NEVER commit these
+.env
+.env.local
+.env.*.local
+# but DO commit the examples
+!.env.example
+
+# Google OAuth credentials file (secret)
+google-credentials.json
+client_secret*.json
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Local development data (analysis list per user)
+server/data/
