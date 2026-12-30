@@ -10,7 +10,8 @@ dotenv.config({ quiet: true });
 const env = {
   PORT: Number(process.env.PORT) || 5000,
   NODE_ENV: process.env.NODE_ENV || 'development',
-  CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:5173',
+  // A trailing "/" would break CORS matching and redirects, so strip it.
+  CLIENT_URL: (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, ''),
   MONGO_URI: process.env.MONGO_URI || '',
 
   // Google Drive (Phase 4)
@@ -46,5 +47,9 @@ if (!env.SESSION_SECRET) {
   console.warn('⚠️  SESSION_SECRET is missing in server/.env - using an insecure development value.');
   env.SESSION_SECRET = 'dev-only-insecure-secret';
 }
+
+// True only when a real MongoDB connection string has been provided.
+export const isMongoConfigured = () =>
+  Boolean(env.MONGO_URI) && env.MONGO_URI !== 'your_mongodb_connection_string';
 
 export default env;

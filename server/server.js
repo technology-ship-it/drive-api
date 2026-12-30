@@ -17,8 +17,14 @@ import errorHandler from './src/middleware/errorHandler.js';
 
 const app = express();
 
+// On Render (and similar hosts) requests arrive through an HTTPS proxy.
+// Trusting it lets Express see the real protocol, so secure cookies work.
+if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
+
 // ---------- Middleware ----------
-app.use(helmet());                       // adds security headers
+// Security headers. "cross-origin" lets the frontend (another site) show
+// Drive thumbnails served by this API in <img> tags.
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors(corsOptions));              // allow the React app to call us (with cookies)
 app.use(express.json());                 // read JSON request bodies
 app.use(express.urlencoded({ extended: true }));
